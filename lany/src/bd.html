@@ -1,0 +1,858 @@
+<meta name="robots" content="noindex">
+<title>Lany, la BabyBoss : un conte de fées pour ses 37 ans</title>
+<meta name="description" content="Une BD animée pour Mélanie « Lany », la BabyBoss : de Juvisy au royaume enchanté, du Japon à Montévrain. Joyeux anniversaire, de la part de Tonton Nieu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Patrick+Hand&family=Nunito:wght@400;700;800;900&family=Shippori+Mincho:wght@700&family=Noto+Sans+Lao:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Un conte de fées chic : bleu nuit, or, nacre et fleurs de cerisier. */
+:root{
+  --nuit:#0e1033; --nuit-2:#1b1d52; --nuit-3:#2a2c72; --or:#e8c26b; --or-clair:#f7e3a1; --or-f:#b48a2c;
+  --sakura:#f6b8cf; --rose:#e05a8a; --rose-f:#a8325e; --ivoire:#fff8ee; --encre:#16132b; --jade:#3aa38a; --lagon:#5fc6d9; --rouge:#c7283d; --lilas:#b9a6f0;
+  --f-titre:"Cinzel Decorative",Georgia,serif; --f-script:"Great Vibes","Brush Script MT",cursive;
+  --f-bulle:"Patrick Hand","Comic Sans MS",cursive; --f-texte:Nunito,system-ui,sans-serif; --f-jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; --f-lao:"Noto Sans Lao","Phetsarath OT",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--nuit);color:var(--ivoire);font:16px/1.55 var(--f-texte);
+  background-image:radial-gradient(rgba(232,194,107,.07) 1px,transparent 1px),linear-gradient(180deg,#0e1033,#15174a 50%,#0e1033);background-size:9px 9px,100% 100%}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+img{display:block;max-width:100%}
+.jp{font-family:var(--f-jp)} .lao{font-family:var(--f-lao)}
+
+/* ---------- Bouton son, confettis, pétales ---------- */
+.son{position:fixed;right:max(14px,calc(env(safe-area-inset-right,0px) + 14px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 14px));z-index:60;
+  width:56px;height:56px;border-radius:50%;border:3px solid var(--encre);background:var(--or);color:var(--encre);font-size:24px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--or-clair),4px 6px 14px rgba(0,0,0,.5)}
+.son.joue{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#confettis{position:fixed;inset:0;pointer-events:none;z-index:70}
+.petales{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.petales i{position:absolute;top:-30px;left:var(--x);width:14px;height:11px;border-radius:12px 0 12px 0;background:linear-gradient(135deg,#ffe0ec,var(--sakura));opacity:.75;animation:tombe var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes tombe{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(200deg)}100%{transform:translate(-20px,112vh) rotate(420deg)}}
+
+/* ---------- Couverture ---------- */
+.couv{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;
+  padding:70px max(16px,env(safe-area-inset-left,0px)) 60px;background:radial-gradient(ellipse at 50% 100%,#3b2a7a 0%,transparent 60%),radial-gradient(ellipse at 50% 0%,#24275f,transparent 70%),var(--nuit)}
+.etoiles{position:absolute;inset:0;pointer-events:none}
+.etoiles i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.6);animation:scint var(--t,3s) ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes scint{50%{opacity:.15;transform:scale(.5)}}
+.chateau{position:absolute;left:50%;bottom:0;width:min(780px,140vw);transform:translateX(-50%);opacity:.95;pointer-events:none}
+.chateau .feu{transform-origin:center;animation:feu 3.2s ease-out infinite;opacity:0}
+.chateau .feu.b{animation-delay:1.1s}.chateau .feu.c{animation-delay:2.2s}
+@keyframes feu{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.couv-in{position:relative;z-index:2;max-width:760px;margin-bottom:22vh}
+.il-etait{font:400 clamp(30px,7vw,46px)/1 var(--f-script);color:var(--or-clair);margin:0 0 6px;text-shadow:0 0 18px rgba(247,227,161,.5)}
+.titre{font:900 clamp(54px,15vw,124px)/.95 var(--f-titre);margin:0;background:linear-gradient(180deg,#fff7d6 10%,var(--or) 55%,var(--or-f) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)) drop-shadow(0 0 22px rgba(232,194,107,.35));animation:brille 4s ease-in-out infinite}
+@keyframes brille{50%{filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)) drop-shadow(0 0 36px rgba(247,227,161,.7))}}
+.sous{font:800 clamp(16px,4vw,22px) var(--f-texte);letter-spacing:.18em;text-transform:uppercase;color:var(--sakura);margin:10px 0 4px}
+.couronne{width:84px;margin:0 auto -6px;animation:flotte 3s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-8px) rotate(-3deg)}}
+.voeux-multi{display:flex;gap:10px 18px;justify-content:center;flex-wrap:wrap;margin:14px 0 22px;font-size:clamp(16px,4vw,20px)}
+.voeux-multi span{background:rgba(255,255,255,.07);border:1px solid rgba(232,194,107,.45);border-radius:999px;padding:5px 14px}
+.btn{font:900 18px var(--f-texte);padding:14px 26px;border-radius:999px;border:3px solid var(--encre);background:linear-gradient(180deg,var(--or-clair),var(--or));color:var(--encre);
+  box-shadow:0 0 0 3px rgba(247,227,161,.35),0 10px 30px rgba(232,194,107,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.petit{font-size:15px;padding:10px 18px}
+.btn.rose{background:linear-gradient(180deg,#ffd0e1,var(--sakura))}
+.defile{margin-top:16px;opacity:.75;font-weight:800;animation:flotte 2s ease-in-out infinite}
+.date-couv{display:inline-block;margin-top:12px;font:700 14px var(--f-texte);letter-spacing:.2em;color:var(--or-clair);border-top:1px solid var(--or);border-bottom:1px solid var(--or);padding:4px 14px}
+
+/* ---------- Chapitres et planches ---------- */
+main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max(12px,env(safe-area-inset-left,0px)) 80px}
+.chap{margin:70px 0}
+.ch-titre{font:900 clamp(26px,6vw,44px)/1.1 var(--f-titre);color:var(--or);text-align:center;margin:0 0 26px;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.ch-num{display:block;font:400 clamp(22px,5vw,30px)/1 var(--f-script);color:var(--sakura);text-shadow:none;margin-bottom:6px}
+.planche{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.case{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#fffaf2,#fdeedd);color:var(--encre);border:3px solid var(--encre);
+  box-shadow:0 0 0 2px var(--or),0 14px 30px rgba(0,0,0,.4);padding:18px;min-height:220px}
+.case.sombre{background:linear-gradient(180deg,#1f2160,#11123a);color:var(--ivoire)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+@media (max-width:760px){.s2,.s3,.s4{grid-column:span 6}}
+@media (min-width:761px) and (max-width:980px){.s2{grid-column:span 3}}
+.revele{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .revele.vu,html:not(.js) .revele{opacity:1;transform:none}
+.case.photo{padding:0;min-height:0;background:#000}
+.case.photo img{width:100%;height:100%;object-fit:cover;min-height:260px;transition:transform 6s ease}
+.case.photo.vu img{transform:scale(1.06)}
+.case.photo figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(14,16,51,.82);color:var(--ivoire);border:1px solid var(--or);border-radius:10px;padding:7px 11px;font-weight:800;font-size:14px;backdrop-filter:blur(3px)}
+.cadre-or{position:absolute;inset:8px;border:2px solid rgba(247,227,161,.7);border-radius:10px;pointer-events:none}
+.recit{font:700 15px/1.55 var(--f-texte);background:var(--ivoire);color:var(--encre);border:2px solid var(--encre);border-left:6px solid var(--or);border-radius:8px;padding:8px 12px;margin:12px 0 0;position:relative;z-index:2}
+.recit.haut{margin:0 0 12px}
+.sombre .recit{background:rgba(255,248,238,.95)}
+.bulle{position:relative;display:inline-block;max-width:260px;font:400 19px/1.25 var(--f-bulle);background:#fff;color:var(--encre);border:3px solid var(--encre);border-radius:18px;padding:8px 13px;z-index:3}
+.bulle::after{content:"";position:absolute;left:24px;bottom:-14px;width:18px;height:18px;background:#fff;border-right:3px solid var(--encre);border-bottom:3px solid var(--encre);transform:rotate(45deg) skew(10deg,10deg)}
+.bulle.d::after{left:auto;right:24px}
+.bulle.abs{position:absolute}
+.js .bulle.anim{opacity:0;transform:scale(.6)}
+.js .vu .bulle.anim{animation:pop .5s .5s cubic-bezier(.2,1.6,.4,1) forwards}
+.js .vu .bulle.anim.t2{animation-delay:1.4s}
+.js .vu .bulle.anim.t3{animation-delay:2.3s}
+@keyframes pop{to{opacity:1;transform:none}}
+.sfx{font:900 30px var(--f-titre);color:var(--rose);-webkit-text-stroke:1px var(--encre);transform:rotate(-8deg);display:inline-block}
+.zone-btn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;position:relative;z-index:2}
+.msg{min-height:1.6em;text-align:center;font:800 16px var(--f-texte);margin:10px 0 0}
+.hop{animation:hop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hop{0%{transform:scale(.7)}100%{transform:none}}
+
+/* ---------- CH1 : naissance ---------- */
+.c-naissance{background:radial-gradient(circle at 50% 30%,#2e2f7c,#12133d);color:var(--ivoire);text-align:center}
+.lune{width:150px;margin:6px auto 0}
+.berceau{animation:berce 3s ease-in-out infinite;transform-origin:50% 0}
+@keyframes berce{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.carte-naissance{display:inline-block;margin-top:8px;background:var(--ivoire);color:var(--encre);border:3px double var(--or-f);border-radius:12px;padding:8px 18px;font-weight:800}
+.carte-naissance b{display:block;font:900 22px var(--f-titre);color:var(--rose-f)}
+.c-serpent{background:linear-gradient(180deg,#e8f6ef,#c7ebdc);text-align:center}
+.serpent svg{width:min(300px,100%);margin:0 auto}
+.serpent .corps{stroke-dasharray:900;stroke-dashoffset:900}
+.vu .serpent .corps{animation:trace 2.4s .3s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.serpent .tete{animation:langue 1.4s steps(2) infinite}
+.traits{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.traits span{background:#fff;border:2px solid var(--jade);border-radius:999px;padding:3px 10px;font-weight:800;font-size:14px}
+
+/* ---------- CH2 : le chemin ---------- */
+.c-chemin{background:linear-gradient(180deg,#fff7ea,#f6e4c8)}
+.chemin{list-style:none;margin:0;padding:0 0 0 6px;position:relative}
+.chemin::before{content:"";position:absolute;left:24px;top:10px;bottom:10px;width:4px;background:repeating-linear-gradient(180deg,var(--or) 0 10px,transparent 10px 18px)}
+.chemin li{position:relative;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;margin:0 0 12px;cursor:pointer}
+.chemin li .pin{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--nuit);color:var(--or);border:3px solid var(--or);font-size:20px;z-index:1;transition:transform .3s}
+.chemin li b{font:900 18px var(--f-texte);color:var(--rose-f)}
+.chemin li small{display:block;font-size:14px;font-weight:700}
+.chemin li.actif .pin{transform:scale(1.2);background:var(--rose);color:#fff}
+.js .vu .chemin li{animation:glisse .6s both;animation-delay:var(--d)}
+@keyframes glisse{from{opacity:0;transform:translateX(-30px)}}
+.c-ecole{background:linear-gradient(180deg,#fdf1ff,#ecdcff);text-align:center}
+.botte svg{width:170px;margin:0 auto}
+.botte .chat{animation:salue 2s ease-in-out infinite;transform-origin:110px 150px}
+@keyframes salue{50%{transform:rotate(-6deg)}}
+
+/* ---------- CH3 : le Petit Renard ---------- */
+.c-lycee{background:linear-gradient(180deg,#fff3e2,#ffd9b0);text-align:center}
+.renard svg{width:min(320px,100%);margin:0 auto}
+.renard .queue{animation:queue 1.4s ease-in-out infinite;transform-origin:230px 170px}
+@keyframes queue{50%{transform:rotate(14deg)}}
+.renard .coeur{animation:battre 1s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes battre{50%{transform:scale(1.25)}}
+.c-guerrier{background:linear-gradient(180deg,#1c2246,#0b0e26);color:var(--ivoire)}
+.jauge{height:26px;border:3px solid var(--or);border-radius:999px;overflow:hidden;background:#000;margin-top:10px;position:relative}
+.jauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--jade),var(--or),var(--rose));transition:width .4s}
+.jauge span{position:absolute;inset:0;display:grid;place-items:center;font:900 14px var(--f-texte);color:#fff;text-shadow:0 1px 2px #000}
+.halteres{font-size:54px;text-align:center;display:block}
+.halteres.go{animation:souleve .5s}
+@keyframes souleve{50%{transform:translateY(-22px) scale(1.1)}}
+.badge-resp{display:inline-block;background:var(--or);color:var(--encre);font:900 13px var(--f-texte);letter-spacing:.1em;padding:4px 10px;border-radius:6px;transform:rotate(-3deg)}
+.c-crous{background:linear-gradient(180deg,#eef6ff,#d5e6ff)}
+.mini-appart{display:flex;justify-content:center;gap:16px;align-items:flex-end;margin-top:6px}
+.mini-appart svg{width:150px}
+
+/* ---------- CH4 : mariage ---------- */
+.c-mairie{background:radial-gradient(circle at 50% 20%,#fffdf6,#f6ead2);text-align:center}
+.mairie svg{width:min(460px,100%);margin:0 auto}
+.alliances{font-size:40px;display:inline-block}
+.c-mairie.dit-oui .alliances{animation:tourne 1s ease}
+@keyframes tourne{to{transform:rotate(360deg) scale(1.2)}}
+.oui{font:400 54px/1 var(--f-script);color:var(--rose-f);min-height:60px;margin:4px 0 0}
+
+/* ---------- CH5 : royaume ---------- */
+.c-royaume{background:linear-gradient(180deg,#2a1f6b,#110f3a);color:var(--ivoire);text-align:center}
+.c-royaume svg{width:100%;max-width:720px;margin:0 auto}
+.baguette .poudre circle{animation:poudre 2s ease-out infinite;opacity:0}
+@keyframes poudre{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.ordre{display:inline-block;margin-top:12px;background:var(--ivoire);color:var(--encre);border:3px solid var(--or);border-radius:14px;padding:10px 16px;font:400 21px/1.3 var(--f-bulle);min-height:52px;max-width:560px}
+.c-luxe{background:linear-gradient(135deg,#111,#2b2b2b);color:var(--ivoire);text-align:center}
+.c-luxe .diam{font-size:56px;display:block;animation:flotte 3s ease-in-out infinite}
+.contes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.conte{border:3px solid var(--encre);border-radius:14px;padding:12px 10px;text-align:center;font-weight:900;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  transition:transform .4s;background:linear-gradient(180deg,var(--c1),var(--c2));color:var(--encre)}
+.conte span{font-size:38px;line-height:1}
+.conte small{font-weight:700;font-size:13px;opacity:0;max-height:0;transition:.4s}
+.conte[aria-pressed="true"]{transform:rotate(-2deg) scale(1.03)}
+.conte[aria-pressed="true"] small{opacity:1;max-height:80px}
+
+/* ---------- CH6 : voyages ---------- */
+.c-passeport{background:linear-gradient(180deg,#5b1530,#3a0b1d);color:var(--ivoire)}
+.passeport-tete{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:10px;text-align:center}
+.passeport-tete b{font:900 22px var(--f-titre);color:var(--or)}
+.tampons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
+.tampon{position:relative;border:2px dashed rgba(247,227,161,.55);border-radius:12px;background:rgba(255,255,255,.05);padding:10px 6px;text-align:center;font-weight:800;font-size:13px;min-height:84px}
+.tampon .f{font-size:28px;display:block}
+.tampon .encre{position:absolute;inset:6px;display:grid;place-items:center;border:3px solid var(--c,#e05a8a);color:var(--c,#e05a8a);border-radius:50%;font:900 11px var(--f-texte);letter-spacing:.08em;text-transform:uppercase;
+  transform:rotate(-14deg) scale(2);opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s;background:rgba(255,248,238,.92);text-align:center;line-height:1.2;padding:4px}
+.tampon.fait .encre{opacity:1;transform:rotate(-14deg) scale(1)}
+.compteur{font:900 16px var(--f-texte);color:var(--or-clair);text-align:center;margin-top:10px}
+.c-japon{background:linear-gradient(180deg,#bfe4ff 0%,#ffe1ec 70%,#fff 100%);text-align:center;padding-bottom:12px}
+.c-japon svg{width:100%;max-width:760px;margin:0 auto}
+.c-japon .shink{animation:file 6s linear infinite}
+@keyframes file{from{transform:translateX(-520px)}to{transform:translateX(920px)}}
+.c-japon .nuage{animation:derive 18s linear infinite}
+@keyframes derive{from{transform:translateX(-120px)}to{transform:translateX(860px)}}
+.jp-titre{font:700 26px var(--f-jp);color:var(--rouge);margin:6px 0 0}
+
+/* ---------- CH7 : famille ---------- */
+.c-annecy{background:linear-gradient(180deg,#d9f1ff,#a9d8f2);text-align:center}
+.c-annecy svg{width:100%;max-width:520px;margin:0 auto}
+.c-annecy .bateau{animation:vogue 8s ease-in-out infinite alternate}
+@keyframes vogue{to{transform:translateX(160px)}}
+
+/* ---------- CH8 : rêves ---------- */
+.c-maison{background:linear-gradient(180deg,#bfe7ff,#e9f8ff 60%,#c8efc0);text-align:center}
+.c-maison svg{width:100%;max-width:700px;margin:0 auto}
+.reve{opacity:0;transition:opacity 1s ease, transform 1s cubic-bezier(.2,1.4,.4,1);transform:translateY(20px)}
+.c-maison.exauce .reve{opacity:1;transform:none}
+.eau-anim{animation:ondule 2.4s ease-in-out infinite}
+@keyframes ondule{50%{transform:translateX(8px)}}
+.goutte{opacity:0}
+.c-maison.arrose-piscine .g-piscine,.c-maison.arrose-potager .g-potager{animation:goutte 1s ease-in infinite}
+@keyframes goutte{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(40px)}}
+.c-shopping{background:linear-gradient(180deg,#ffe4ef,#ffc3d9);text-align:center}
+.sacs{font-size:34px;min-height:48px;line-height:1.3;word-break:break-all}
+.sacs span{display:inline-block;animation:hop .4s}
+.mal-tete{font-size:60px;display:block;transition:transform .3s}
+.c-millions{background:radial-gradient(circle at 50% 30%,#2c2a10,#0d0c05);color:var(--or-clair);text-align:center}
+.millions{font:900 clamp(30px,8vw,58px)/1.1 var(--f-titre);background:linear-gradient(180deg,#fff6c9,var(--or),var(--or-f));-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
+.lingots{font-size:34px;letter-spacing:4px}
+
+/* ---------- CH9 : chance ---------- */
+.c-chance{background:radial-gradient(circle at 50% 0%,#0f6b4f,#073326);color:var(--ivoire);text-align:center}
+.cartes-jeu{display:flex;justify-content:center;gap:10px;margin:8px 0 6px;flex-wrap:wrap}
+.carte-j{width:64px;height:92px;border-radius:9px;background:#fff;color:var(--encre);border:2px solid var(--encre);display:grid;place-items:center;font:900 26px var(--f-texte);box-shadow:3px 4px 0 rgba(0,0,0,.4);transition:transform .5s}
+.carte-j.r{color:var(--rouge)}
+.carte-j.dos{background:repeating-linear-gradient(45deg,var(--rose-f) 0 6px,var(--rose) 6px 12px);color:transparent}
+.jeux{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.jeux span{border:2px solid var(--or);border-radius:999px;padding:3px 11px;font-weight:800;font-size:14px}
+.c-grattage{background:linear-gradient(180deg,#fff5d6,#ffe08a);text-align:center}
+.ticket{position:relative;width:min(340px,100%);height:180px;margin:8px auto 0;border:4px solid var(--encre);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#fffaf0,#ffe9b3);touch-action:none}
+.ticket .gain{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font:900 30px/1.1 var(--f-titre);color:var(--rose-f)}
+.ticket .gain small{font:800 14px var(--f-texte);color:var(--encre)}
+.ticket canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+
+/* ---------- Final ---------- */
+.c-final{background:radial-gradient(ellipse at 50% 100%,#3b2a7a,#0e1033 70%);color:var(--ivoire);text-align:center;min-height:480px}
+.ciel{position:relative;height:230px;margin:6px 0}
+.etoile-v{position:absolute;left:var(--x);top:var(--y);width:54px;height:54px;border:0;background:none;font-size:38px;line-height:1;padding:0;filter:drop-shadow(0 0 8px rgba(247,227,161,.8));animation:scint 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.etoile-v.allume{animation:envol 1.6s ease-in forwards;pointer-events:none}
+@keyframes envol{30%{transform:scale(1.8);filter:drop-shadow(0 0 22px #fff)}100%{transform:translateY(-260px) scale(.4);opacity:0}}
+.consigne{font:800 17px var(--f-texte);color:var(--or-clair)}
+.mot{display:none;text-align:left;margin:16px auto 0;max-width:720px}
+.mot.visible{display:block;animation:apparait 1.2s ease}
+@keyframes apparait{from{opacity:0;transform:translateY(20px)}}
+.lettre{background:linear-gradient(180deg,#fffdf7,#fbf0dc);color:var(--encre);border:3px solid var(--or);border-radius:16px;padding:22px 20px;box-shadow:0 0 0 6px rgba(232,194,107,.25);font:700 16px/1.65 var(--f-texte);position:relative}
+.lettre::before{content:"✦";position:absolute;top:8px;left:12px;color:var(--or)} .lettre::after{content:"✦";position:absolute;bottom:8px;right:12px;color:var(--or)}
+.lettre h4{font:400 40px/1 var(--f-script);color:var(--rose-f);margin:0 0 10px;text-align:center}
+.lettre p{margin:0 0 10px}
+.signe{text-align:right;font:400 30px/1.2 var(--f-script);color:var(--rose-f)}
+.vœux{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.vœux span{background:#fff;border:2px solid var(--sakura);border-radius:10px;padding:6px 8px;text-align:center;font-weight:800;font-size:14px}
+.multi-fin{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:16px;font-size:18px}
+.fin{text-align:center;font:400 34px var(--f-script);color:var(--or-clair);margin:40px 0 0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revele{opacity:1;transform:none}.petales{display:none}}
+</style>
+
+<button class="son" id="son" type="button" aria-label="Lancer la musique">🔇</button>
+<audio id="musique" loop preload="auto" src="{{MP3}}"></audio>
+<div aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none"><div id="yt-bd"></div></div>
+<canvas id="confettis" aria-hidden="true"></canvas>
+<div class="petales" aria-hidden="true">
+  <i style="--x:5%;--t:14s;--d:0s"></i><i style="--x:18%;--t:17s;--d:-6s"></i><i style="--x:33%;--t:13s;--d:-3s"></i><i style="--x:47%;--t:19s;--d:-11s"></i>
+  <i style="--x:61%;--t:15s;--d:-8s"></i><i style="--x:74%;--t:18s;--d:-2s"></i><i style="--x:86%;--t:16s;--d:-13s"></i><i style="--x:95%;--t:20s;--d:-5s"></i>
+</div>
+
+<!-- ============ COUVERTURE ============ -->
+<header class="couv">
+  <div class="etoiles" aria-hidden="true">
+    <i style="--x:8%;--y:12%;--d:-1s"></i><i style="--x:20%;--y:30%;--t:4s"></i><i style="--x:33%;--y:8%;--d:-2s"></i><i style="--x:46%;--y:22%;--t:2.5s"></i><i style="--x:58%;--y:6%"></i>
+    <i style="--x:70%;--y:26%;--d:-1.5s"></i><i style="--x:82%;--y:12%;--t:3.5s"></i><i style="--x:92%;--y:34%"></i><i style="--x:14%;--y:48%;--d:-.7s"></i><i style="--x:88%;--y:52%;--t:4.5s"></i>
+  </div>
+  <svg class="chateau" viewBox="0 0 800 340" aria-hidden="true">
+    <defs><linearGradient id="gch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcff"/><stop offset="1" stop-color="#8f7fd6"/></linearGradient>
+      <radialGradient id="gfeu"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f7e3a1"/><stop offset="1" stop-color="#e05a8a" stop-opacity="0"/></radialGradient></defs>
+    <g class="feu"><circle cx="150" cy="80" r="55" fill="url(#gfeu)"/></g>
+    <g class="feu b"><circle cx="650" cy="70" r="65" fill="url(#gfeu)"/></g>
+    <g class="feu c"><circle cx="420" cy="30" r="45" fill="url(#gfeu)"/></g>
+    <path d="M0 340 Q200 300 400 318 Q600 300 800 340Z" fill="#141640"/>
+    <g fill="url(#gch)" stroke="#16132b" stroke-width="3" stroke-linejoin="round">
+      <rect x="260" y="200" width="280" height="130"/>
+      <rect x="230" y="170" width="44" height="160"/><path d="M224 172 L252 110 L280 172Z" fill="#5a4bb5"/>
+      <rect x="526" y="170" width="44" height="160"/><path d="M520 172 L548 110 L576 172Z" fill="#5a4bb5"/>
+      <rect x="330" y="140" width="40" height="70"/><path d="M324 142 L350 84 L376 142Z" fill="#5a4bb5"/>
+      <rect x="430" y="140" width="40" height="70"/><path d="M424 142 L450 84 L476 142Z" fill="#5a4bb5"/>
+      <rect x="378" y="96" width="44" height="114"/><path d="M370 98 L400 20 L430 98Z" fill="#5a4bb5"/>
+      <path d="M372 330 V280 Q400 250 428 280 V330Z" fill="#2a2c72"/>
+    </g>
+    <g fill="#f7e3a1"><rect x="392" y="130" width="16" height="22" rx="8"/><rect x="342" y="166" width="14" height="18" rx="7"/><rect x="442" y="166" width="14" height="18" rx="7"/><rect x="242" y="210" width="18" height="22" rx="9"/><rect x="540" y="210" width="18" height="22" rx="9"/>
+      <rect x="300" y="240" width="18" height="22" rx="9"/><rect x="482" y="240" width="18" height="22" rx="9"/></g>
+    <g stroke="#e8c26b" stroke-width="2"><path d="M400 20 V4"/><path d="M252 110 V96"/><path d="M548 110 V96"/></g>
+    <path d="M400 6 l22 6 -22 6z" fill="#e05a8a"/>
+  </svg>
+  <div class="couv-in">
+    <svg class="couronne" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70 L14 22 L38 46 L60 8 L82 46 L106 22 L112 70Z" fill="#e8c26b" stroke="#16132b" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="60" cy="8" r="6" fill="#e05a8a" stroke="#16132b" stroke-width="3"/><circle cx="14" cy="22" r="5" fill="#5fc6d9" stroke="#16132b" stroke-width="3"/><circle cx="106" cy="22" r="5" fill="#5fc6d9" stroke="#16132b" stroke-width="3"/>
+      <rect x="8" y="62" width="104" height="10" fill="#b48a2c" stroke="#16132b" stroke-width="3"/></svg>
+    <p class="il-etait">Il était une fois…</p>
+    <h1 class="titre">Lany</h1>
+    <p class="sous">La BabyBoss · princesse de l'Orient</p>
+    <span class="date-couv">7 décembre 2026 · 37 ans</span>
+    <div class="voeux-multi">
+      <span>Joyeux anniversaire&nbsp;!</span>
+      <span class="jp" lang="ja">お誕生日おめでとう</span>
+      <span class="lao" lang="lo">ສຸກສັນວັນເກີດ</span>
+    </div>
+    <div><button class="btn" id="go" type="button">✨ Ouvrir le conte en musique</button></div>
+    <p class="defile">Fais défiler ↓</p>
+  </div>
+</header>
+
+<main id="bd">
+
+<!-- ============ CH 1 ============ -->
+<section class="chap" aria-labelledby="ch1">
+  <h2 id="ch1" class="ch-titre"><span class="ch-num">Chapitre 1</span>Une étoile tombe sur Juvisy</h2>
+  <div class="planche">
+    <div class="case c-naissance s3 revele">
+      <p class="recit haut">Le 7 décembre 1989, une petite étoile glisse du ciel de l'Essonne et atterrit à Juvisy-sur-Orge. Elle s'appelle Mélanie… mais tout le monde dira bientôt&nbsp;: <b>Lany</b>.</p>
+      <svg class="lune" viewBox="0 0 160 170" aria-label="Un bébé dort dans un croissant de lune doré">
+        <g class="berceau">
+          <path d="M80 0 V30" stroke="#e8c26b" stroke-width="3"/>
+          <path d="M30 60 A60 60 0 1 0 130 120 A46 46 0 1 1 30 60Z" fill="#f7e3a1" stroke="#16132b" stroke-width="4"/>
+          <circle cx="92" cy="98" r="20" fill="#f1c9a5" stroke="#16132b" stroke-width="3"/>
+          <path d="M74 92 Q92 70 110 92" fill="#1a1414" stroke="#16132b" stroke-width="3"/>
+          <path d="M83 100 q4 4 8 0 M96 100 q4 4 8 0" stroke="#16132b" stroke-width="2.5" fill="none"/>
+          <path d="M84 84 l4 -8 4 6 4 -8 4 8 4 -6 2 8z" fill="#e8c26b" stroke="#16132b" stroke-width="2"/>
+          <path d="M70 112 Q92 132 116 112 L118 136 Q92 146 68 136Z" fill="#f6b8cf" stroke="#16132b" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="carte-naissance"><b>Mélanie</b>née le 7 décembre 1989 · Juvisy (91)</div>
+      <div style="margin-top:12px"><div class="bulle anim">Bonjour le monde&nbsp;! Je serai la Boss. 👑</div></div>
+    </div>
+    <figure class="case photo s3 revele" style="margin:0">
+      <img src="{{IMG:bebe}}" alt="Tonton Nieu, jeune, porte Lany bébé dans ses bras, dans un champ">
+      <span class="cadre-or"></span>
+      <figcaption>Tonton Nieu et sa petite princesse&nbsp;: déjà, elle montre le chemin du doigt. 👉</figcaption>
+    </figure>
+    <div class="case c-serpent s6 revele">
+      <div class="serpent">
+        <svg viewBox="0 0 320 120" aria-label="Un petit serpent doré, souriant, porte une couronne">
+          <path class="corps" d="M20 90 Q60 40 100 80 T180 80 T250 60" fill="none" stroke="#3aa38a" stroke-width="18" stroke-linecap="round"/>
+          <path d="M20 90 Q60 40 100 80 T180 80 T250 60" fill="none" stroke="#e8c26b" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+          <g class="tete-g"><ellipse cx="266" cy="54" rx="26" ry="20" fill="#3aa38a" stroke="#16132b" stroke-width="3"/>
+            <circle cx="272" cy="48" r="5" fill="#fff" stroke="#16132b" stroke-width="2"/><circle cx="273" cy="48" r="2.5" fill="#16132b"/>
+            <path d="M262 62 q8 6 16 0" stroke="#16132b" stroke-width="2.5" fill="none"/>
+            <path class="tete" d="M292 58 l14 2 m-14 -2 l12 8" stroke="#e05a8a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M252 36 l4 -14 8 8 6 -12 6 12 8 -8 2 14z" fill="#e8c26b" stroke="#16132b" stroke-width="2.5" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
+      <p class="recit">Signe chinois&nbsp;: <b>le Serpent</b>. Et le Serpent, c'est tout Lany&nbsp;: intelligente, élégante, intuitive, et surtout… elle sait <b>exactement</b> ce qu'elle veut.</p>
+      <div class="traits"><span>🧠 Très intelligente</span><span>💎 Élégante</span><span>🎯 Déterminée</span><span>👑 BabyBoss</span><span>💖 Grand cœur</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 2 ============ -->
+<section class="chap" aria-labelledby="ch2">
+  <h2 id="ch2" class="ch-titre"><span class="ch-num">Chapitre 2</span>Le carrosse de la petite princesse</h2>
+  <div class="planche">
+    <div class="case c-chemin s4 revele">
+      <p class="recit haut">Une princesse, ça voyage. Touche chaque étape de son royaume&nbsp;:</p>
+      <ol class="chemin" id="chemin">
+        <li style="--d:0s" data-m="Là où tout commence, un 7 décembre."><span class="pin">⭐</span><div><b>Juvisy-sur-Orge</b><small>Le berceau de la BabyBoss.</small></div></li>
+        <li style="--d:.2s" data-m="Les premiers pas, les premières bêtises… et déjà des ordres pour tout le monde."><span class="pin">🏠</span><div><b>Grigny</b><small>Les premières années, au milieu de la famille.</small></div></li>
+        <li style="--d:.4s" data-m="Nancy, rue Oberlin, près du parc de la Pépinière : les écureuils saluent la princesse."><span class="pin">🌳</span><div><b>Nancy, près de la Pépinière</b><small>Rue Oberlin, à deux pas du grand parc.</small></div></li>
+        <li style="--d:.6s" data-m="Un bel appartement en plein centre, près de la place Stanislas et de ses grilles dorées. Déjà le goût du chic !"><span class="pin">✨</span><div><b>Nancy, place Stanislas</b><small>Les grilles dorées, le chic en plein centre-ville.</small></div></li>
+        <li style="--d:.8s" data-m="Retour en Essonne : la princesse revient dans son royaume d'enfance."><span class="pin">🏡</span><div><b>Grigny, le retour</b><small>Retour aux sources.</small></div></li>
+        <li style="--d:1s" data-m="Ris-Orangis, au bord de la Seine : la BabyBoss grandit et prépare sa conquête du monde."><span class="pin">🌊</span><div><b>Ris-Orangis</b><small>Au bord de la Seine.</small></div></li>
+      </ol>
+      <p class="msg" id="chemin-msg" aria-live="polite"></p>
+    </div>
+    <figure class="case photo s2 revele" style="margin:0">
+      <img src="{{IMG:qipao}}" alt="Lany enfant, en robe chinoise bleue brodée d'or, devant un paravent laqué">
+      <span class="cadre-or"></span>
+      <figcaption>Robe de soie bleue et or&nbsp;: la princesse de l'Orient, version mini.</figcaption>
+    </figure>
+    <div class="case c-ecole s6 revele">
+      <div class="botte">
+        <svg viewBox="0 0 220 180" aria-label="Un chat chic avec des bottes et un chapeau à plume salue, devant une petite école">
+          <rect x="10" y="80" width="90" height="80" fill="#ffd9b0" stroke="#16132b" stroke-width="3"/><path d="M4 84 L55 40 L106 84Z" fill="#c7283d" stroke="#16132b" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="44" y="120" width="22" height="40" fill="#7a4b2a" stroke="#16132b" stroke-width="3"/><rect x="20" y="96" width="18" height="16" fill="#bfe4ff" stroke="#16132b" stroke-width="2"/><rect x="72" y="96" width="18" height="16" fill="#bfe4ff" stroke="#16132b" stroke-width="2"/>
+          <text x="55" y="76" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="10" fill="#fff">ÉCOLE</text>
+          <g class="chat">
+            <ellipse cx="160" cy="120" rx="26" ry="32" fill="#f0a24a" stroke="#16132b" stroke-width="3"/>
+            <circle cx="160" cy="76" r="22" fill="#f0a24a" stroke="#16132b" stroke-width="3"/>
+            <path d="M142 62 L144 42 L156 56Z M178 62 L176 42 L164 56Z" fill="#f0a24a" stroke="#16132b" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="152" cy="74" r="3" fill="#16132b"/><circle cx="168" cy="74" r="3" fill="#16132b"/><path d="M154 84 q6 5 12 0" stroke="#16132b" stroke-width="2.5" fill="none"/>
+            <path d="M134 56 Q160 34 190 52 L186 58 Q160 46 138 62Z" fill="#3a2a7a" stroke="#16132b" stroke-width="3"/><path d="M186 52 Q206 30 200 18" stroke="#e05a8a" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M140 140 h16 v22 h-20 z M164 140 h16 v22 h-20 z" fill="#5a3a1a" stroke="#16132b" stroke-width="3"/>
+            <path d="M186 112 Q206 100 204 86" stroke="#f0a24a" stroke-width="8" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bulle anim">Bienvenue à l'école du <b>Chat Botté</b>, mademoiselle la future Boss&nbsp;!</div>
+      <p class="recit">Où Lany est-elle allée à l'école&nbsp;? À l'école du Chat Botté, bien sûr. Les contes de fées, chez elle, ça commence dès la maternelle&nbsp;! 🐱👢</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 3 ============ -->
+<section class="chap" aria-labelledby="ch3">
+  <h2 id="ch3" class="ch-titre"><span class="ch-num">Chapitre 3</span>La princesse et le Petit Renard</h2>
+  <div class="planche">
+    <div class="case c-lycee s3 revele">
+      <p class="recit haut">Au lycée du Parc des Loges, à Évry-Courcouronnes, la princesse croise un garçon au regard malicieux&nbsp;: <b>Vattana</b>, son <b>Petit Renard</b>. 🦊</p>
+      <div class="renard">
+        <svg viewBox="0 0 320 210" aria-label="Un petit renard roux offre un cœur à une princesse">
+          <g class="queue"><path d="M230 170 Q300 150 290 100 Q270 130 236 150Z" fill="#e8742a" stroke="#16132b" stroke-width="3"/><path d="M286 104 Q290 120 278 128" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+          <ellipse cx="210" cy="160" rx="34" ry="30" fill="#e8742a" stroke="#16132b" stroke-width="3"/>
+          <path d="M180 110 L176 70 L198 96 Z M240 110 L244 70 L222 96Z" fill="#e8742a" stroke="#16132b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M176 112 Q210 80 244 112 Q240 146 210 150 Q180 146 176 112Z" fill="#e8742a" stroke="#16132b" stroke-width="3"/>
+          <path d="M190 126 Q210 150 230 126 Q220 142 210 144 Q200 142 190 126Z" fill="#fff"/>
+          <circle cx="198" cy="116" r="4" fill="#16132b"/><circle cx="222" cy="116" r="4" fill="#16132b"/><circle cx="210" cy="132" r="4" fill="#16132b"/>
+          <path class="coeur" d="M160 120 c-10 -14 -30 -4 -20 12 l20 18 20 -18 c10 -16 -10 -26 -20 -12z" fill="#e05a8a" stroke="#16132b" stroke-width="3"/>
+          <g><circle cx="70" cy="80" r="26" fill="#f1c9a5" stroke="#16132b" stroke-width="3"/>
+            <path d="M42 82 Q44 44 70 46 Q98 44 98 82 L104 140 Q90 120 92 96 Q80 66 48 96 Q50 120 36 140Z" fill="#1a1414" stroke="#16132b" stroke-width="3"/>
+            <circle cx="62" cy="80" r="3" fill="#16132b"/><circle cx="78" cy="80" r="3" fill="#16132b"/><path d="M62 92 q8 6 16 0" stroke="#c7283d" stroke-width="3" fill="none"/>
+            <path d="M54 50 l4 -12 6 8 6 -12 6 12 6 -8 4 12z" fill="#e8c26b" stroke="#16132b" stroke-width="2.5"/>
+            <path d="M40 108 Q70 100 100 108 L114 196 H26Z" fill="#f6b8cf" stroke="#16132b" stroke-width="3"/></g>
+        </svg>
+      </div>
+      <div class="bulle anim d" style="margin-top:4px">Princesse, je peux t'apprivoiser&nbsp;?</div>
+      <p class="recit">D'abord petit copain, puis fiancé… puis mari. Le Petit Renard a bien apprivoisé la princesse&nbsp;! 💍</p>
+    </div>
+    <figure class="case photo s3 revele" style="margin:0">
+      <img src="{{IMG:vattana}}" alt="Portrait illustré de Vattana, la main sous le menton, devant une plaque « Responsable » Fitness Park">
+      <span class="cadre-or"></span>
+      <figcaption>Vattana, le <b>BResponsable</b>&nbsp;: manager chez Fitness Park. 😏</figcaption>
+    </figure>
+    <div class="case c-guerrier s6 revele">
+      <p style="text-align:center;margin:0"><span class="badge-resp">BRESPONSABLE · MANAGER</span></p>
+      <p class="recit">Vattana se dépasse et se surpasse tous les jours&nbsp;: un vrai guerrier. Aide-le à battre son record&nbsp;!</p>
+      <span class="halteres" id="halteres" aria-hidden="true">🏋️</span>
+      <div class="jauge" aria-hidden="true"><i id="jauge"></i><span id="jauge-t">0 %</span></div>
+      <div class="zone-btn"><button class="btn petit" id="btn-guerrier" type="button">💪 Encore une série&nbsp;!</button></div>
+      <p class="msg" id="guerrier-msg" aria-live="polite" style="color:var(--or-clair)">100 %, c'est pour les autres. Lui, il vise plus haut.</p>
+    </div>
+    <div class="case c-crous s6 revele">
+      <p class="recit haut">Le premier nid du couple&nbsp;: près du campus d'Évry, à la résidence du Crous, juste derrière l'ancien Conforama, du côté de Bois Sauvage. Petit appart, grand amour.</p>
+      <div class="mini-appart">
+        <svg viewBox="0 0 150 140" aria-label="Une petite résidence étudiante avec une fenêtre en forme de cœur">
+          <rect x="20" y="30" width="110" height="105" fill="#d7d2e8" stroke="#16132b" stroke-width="3"/>
+          <g fill="#bfe4ff" stroke="#16132b" stroke-width="2"><rect x="32" y="44" width="20" height="18"/><rect x="65" y="44" width="20" height="18"/><rect x="98" y="44" width="20" height="18"/><rect x="32" y="76" width="20" height="18"/><rect x="98" y="76" width="20" height="18"/><rect x="32" y="108" width="20" height="18"/><rect x="98" y="108" width="20" height="18"/></g>
+          <path d="M75 94 c-6 -9 -18 -2 -12 7 l12 11 12 -11 c6 -9 -6 -16 -12 -7z" fill="#e05a8a" stroke="#16132b" stroke-width="2"/>
+          <text x="75" y="24" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#e8c26b">CROUS · ÉVRY</text>
+        </svg>
+        <div class="bulle anim t2">Nouilles instantanées aux chandelles&nbsp;? Le luxe&nbsp;! 🕯️🍜</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 4 ============ -->
+<section class="chap" aria-labelledby="ch4">
+  <h2 id="ch4" class="ch-titre"><span class="ch-num">Chapitre 4</span>Le palais de Serris</h2>
+  <div class="planche">
+    <div class="case c-mairie s4 revele" id="mairie">
+      <p class="recit haut">Le couple s'installe à Serris, dans un immeuble chic de style haussmannien, juste en face de la mairie. Et c'est dans cette mairie-là qu'ils se disent «&nbsp;oui&nbsp;».</p>
+      <div class="mairie">
+        <svg viewBox="0 0 460 210" aria-label="Un immeuble haussmannien et une mairie avec un drapeau, des cœurs s'envolent entre les deux">
+          <g stroke="#16132b" stroke-width="3">
+            <rect x="10" y="40" width="160" height="165" fill="#f4e9d4"/><path d="M4 42 Q90 10 176 42Z" fill="#6c7a9a"/>
+            <g fill="#bfe4ff"><rect x="26" y="58" width="22" height="30"/><rect x="78" y="58" width="22" height="30"/><rect x="130" y="58" width="22" height="30"/><rect x="26" y="108" width="22" height="30"/><rect x="78" y="108" width="22" height="30"/><rect x="130" y="108" width="22" height="30"/></g>
+            <path d="M20 92 H160 M20 142 H160" stroke="#16132b" stroke-width="4"/>
+            <rect x="74" y="160" width="32" height="45" fill="#2a2c72"/>
+            <rect x="270" y="70" width="180" height="135" fill="#fffaf0"/><path d="M262 72 L360 24 L458 72Z" fill="#e8c26b"/>
+            <g fill="#fff"><rect x="284" y="96" width="14" height="80"/><rect x="318" y="96" width="14" height="80"/><rect x="388" y="96" width="14" height="80"/><rect x="422" y="96" width="14" height="80"/></g>
+            <path d="M344 205 V150 Q360 132 376 150 V205Z" fill="#2a2c72"/>
+            <path d="M360 24 V0" /><path d="M360 2 h12 v8 h-12z" fill="#2a4bb0" stroke-width="1"/><path d="M372 2 h12 v8 h-12z" fill="#fff" stroke-width="1"/><path d="M384 2 h12 v8 h-12z" fill="#c7283d" stroke-width="1"/>
+          </g>
+          <text x="360" y="88" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#16132b">MAIRIE</text>
+          <g fill="#e05a8a"><path class="coeur" d="M215 110 c-6 -9 -18 -2 -12 7 l12 11 12 -11 c6 -9 -6 -16 -12 -7z"/></g>
+        </svg>
+      </div>
+      <span class="alliances" aria-hidden="true">💍💍</span>
+      <p class="oui" id="oui" aria-live="polite"></p>
+      <div class="zone-btn"><button class="btn petit rose" id="btn-oui" type="button">🔔 Faire sonner les cloches</button></div>
+    </div>
+    <figure class="case photo s2 revele" style="margin:0">
+      <img src="{{IMG:couple}}" alt="Lany et Vattana tout en blanc, joue contre joue, souriants">
+      <span class="cadre-or"></span>
+      <figcaption>Tout en blanc, joue contre joue&nbsp;: la princesse et son Petit Renard.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CH 5 ============ -->
+<section class="chap" aria-labelledby="ch5">
+  <h2 id="ch5" class="ch-titre"><span class="ch-num">Chapitre 5</span>La BabyBoss du royaume enchanté</h2>
+  <div class="planche">
+    <div class="case c-luxe s2 revele">
+      <span class="diam" aria-hidden="true">💎</span>
+      <p class="recit">Ses débuts&nbsp;? Dans le <b>luxe</b>. Les belles matières, le service parfait, l'élégance. Une école de princesse.</p>
+      <div class="bulle anim t2" style="margin-top:12px">Le chic, ça ne s'apprend pas. Ça se cultive. 💅</div>
+    </div>
+    <div class="case c-royaume s4 revele">
+      <svg viewBox="0 0 720 260" aria-label="Une princesse en tailleur avec une couronne et une baguette magique dirige un parc enchanté, avec un château et une grande roue">
+        <rect width="720" height="260" fill="none"/>
+        <g stroke="#16132b" stroke-width="3">
+          <path d="M440 240 V140 h30 v-40 l20 -40 20 40 v40 h30 v-30 l15 -30 15 30 v130Z" fill="#cdbdf5"/>
+          <g fill="#f7e3a1"><rect x="482" y="110" width="12" height="16" rx="6"/><rect x="455" y="160" width="12" height="16" rx="6"/><rect x="520" y="160" width="12" height="16" rx="6"/></g>
+          <circle cx="640" cy="150" r="60" fill="none" stroke="#e8c26b" stroke-width="5"/>
+          <g stroke="#e8c26b" stroke-width="2"><path d="M640 90 V210 M580 150 H700 M598 108 L682 192 M682 108 L598 192"/></g>
+          <path d="M610 240 L640 150 L670 240" fill="none" stroke="#e8c26b" stroke-width="5"/>
+        </g>
+        <g>
+          <circle cx="170" cy="78" r="30" fill="#f1c9a5" stroke="#16132b" stroke-width="3"/>
+          <path d="M136 82 Q138 38 170 40 Q204 38 204 82 L210 150 Q196 120 198 96 Q184 64 146 96 Q148 120 130 150Z" fill="#1a1414" stroke="#16132b" stroke-width="3"/>
+          <circle cx="160" cy="80" r="3.5" fill="#16132b"/><circle cx="180" cy="80" r="3.5" fill="#16132b"/><path d="M160 94 q10 7 20 0" stroke="#c7283d" stroke-width="3.5" fill="none"/>
+          <path d="M150 44 l6 -18 8 12 6 -16 6 16 8 -12 6 18z" fill="#e8c26b" stroke="#16132b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M126 116 Q170 104 214 116 L222 240 H118Z" fill="#2a2c72" stroke="#16132b" stroke-width="3"/>
+          <path d="M160 112 L170 150 L180 112" fill="#fff" stroke="#16132b" stroke-width="2"/>
+          <rect x="150" y="150" width="40" height="14" rx="3" fill="#e8c26b" stroke="#16132b" stroke-width="2"/><text x="170" y="161" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="9" fill="#16132b">MANAGER</text>
+          <g class="baguette"><path d="M214 140 L300 70" stroke="#16132b" stroke-width="6" stroke-linecap="round"/><path d="M214 140 L300 70" stroke="#f7e3a1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M300 52 l6 12 13 2 -10 9 3 13 -12 -7 -12 7 3 -13 -10 -9 13 -2z" fill="#e8c26b" stroke="#16132b" stroke-width="2.5"/>
+            <g class="poudre" fill="#f7e3a1"><circle cx="304" cy="66" r="3" style="--dx:40px;--dy:-30px"/><circle cx="304" cy="66" r="2.5" style="--dx:60px;--dy:10px;animation-delay:.4s"/><circle cx="304" cy="66" r="3" style="--dx:30px;--dy:40px;animation-delay:.8s"/><circle cx="304" cy="66" r="2" style="--dx:70px;--dy:-10px;animation-delay:1.2s"/><circle cx="304" cy="66" r="3" style="--dx:20px;--dy:-50px;animation-delay:1.6s"/></g></g>
+        </g>
+      </svg>
+      <p class="recit">Mais son vrai rêve, depuis toujours, c'est la magie. Aujourd'hui, Lany est <b>Manager à Disneyland Paris</b>. La Boss du royaume enchanté&nbsp;: la <b>BabyBoss</b>&nbsp;!</p>
+      <div class="ordre" id="ordre" aria-live="polite">Clique sur la baguette pour recevoir un ordre de la BabyBoss&nbsp;!</div>
+      <div class="zone-btn"><button class="btn petit" id="btn-ordre" type="button">🪄 Ordre de la BabyBoss</button></div>
+    </div>
+    <div class="case s6 revele" style="background:linear-gradient(180deg,#fff,#f3ecff)">
+      <p class="recit haut">Ses contes préférés, ceux qui ont fait d'elle une vraie princesse. Touche-les pour voir ce qu'ils racontent de Lany&nbsp;:</p>
+      <div class="contes">
+        <button class="conte" type="button" aria-pressed="false" style="--c1:#c9f1f5;--c2:#7fd3e0"><span>🐚</span>La Petite Sirène<small>Comme Ariel, Lany rêve de voir le monde… et elle l'a fait&nbsp;!</small></button>
+        <button class="conte" type="button" aria-pressed="false" style="--c1:#e5f6d9;--c2:#a9d98a"><span>🍃</span>Pocahontas<small>Les couleurs du vent, la liberté, le courage&nbsp;: sa musique, c'est celle de cette BD.</small></button>
+        <button class="conte" type="button" aria-pressed="false" style="--c1:#fff1c9;--c2:#f4cf6b"><span>🌹</span>La Belle et la Bête<small>Elle voit le cœur avant tout. (Et elle adore les grandes bibliothèques chics.)</small></button>
+        <button class="conte" type="button" aria-pressed="false" style="--c1:#f9dff0;--c2:#efa6cc"><span>🧚</span>La Belle au bois dormant<small>Princesse… mais jamais endormie quand il s'agit de diriger&nbsp;!</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 6 ============ -->
+<section class="chap" aria-labelledby="ch6">
+  <h2 id="ch6" class="ch-titre"><span class="ch-num">Chapitre 6</span>Le tour du monde de la princesse</h2>
+  <div class="planche">
+    <div class="case c-passeport s6 revele">
+      <div class="passeport-tete"><span style="font-size:34px" aria-hidden="true">🛂</span><b>Passeport de Lany</b></div>
+      <p class="recit haut">Avec ses amies, sa famille, et surtout avec son chéri, Lany a fait le tour du monde. Tamponne chaque pays&nbsp;!</p>
+      <div class="tampons" id="tampons"></div>
+      <p class="compteur" id="compteur" aria-live="polite">0 tampon sur 16</p>
+    </div>
+    <div class="case c-japon s6 revele">
+      <svg viewBox="0 0 760 260" aria-label="Le mont Fuji enneigé, un torii rouge, des cerisiers en fleurs et un train à grande vitesse qui passe">
+        <g class="nuage" fill="#fff" opacity=".9"><ellipse cx="60" cy="50" rx="44" ry="14"/><ellipse cx="90" cy="42" rx="30" ry="14"/></g>
+        <circle cx="640" cy="60" r="34" fill="#e05a5a" opacity=".85"/>
+        <path d="M200 210 L360 60 Q380 48 400 60 L560 210Z" fill="#6c86c9" stroke="#16132b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M322 96 L360 60 Q380 48 400 60 L438 96 Q420 110 404 96 Q392 112 380 98 Q366 112 354 96 Q338 110 322 96Z" fill="#fff" stroke="#16132b" stroke-width="2.5"/>
+        <rect x="0" y="200" width="760" height="60" fill="#9fd88a"/>
+        <g stroke="#16132b" stroke-width="3"><rect x="60" y="120" width="14" height="96" fill="#c7283d"/><rect x="150" y="120" width="14" height="96" fill="#c7283d"/>
+          <path d="M36 108 Q112 96 188 108 L184 122 H40Z" fill="#c7283d"/><rect x="48" y="134" width="128" height="10" fill="#c7283d"/></g>
+        <g fill="#f6b8cf" stroke="#16132b" stroke-width="2"><circle cx="620" cy="170" r="30"/><circle cx="660" cy="150" r="28"/><circle cx="700" cy="172" r="30"/><circle cx="240" cy="180" r="22"/></g>
+        <path d="M660 176 V214" stroke="#5a3a1a" stroke-width="8"/>
+        <g class="shink"><path d="M0 222 H300 Q340 222 360 238 V244 H0Z" fill="#fff" stroke="#16132b" stroke-width="3"/><path d="M0 236 H350" stroke="#2a4bb0" stroke-width="4"/>
+          <g fill="#2a2c72"><rect x="40" y="226" width="22" height="7" rx="2"/><rect x="90" y="226" width="22" height="7" rx="2"/><rect x="140" y="226" width="22" height="7" rx="2"/><rect x="190" y="226" width="22" height="7" rx="2"/><rect x="240" y="226" width="22" height="7" rx="2"/></g></g>
+        <rect x="0" y="244" width="760" height="4" fill="#16132b"/>
+      </svg>
+      <p class="jp-titre" lang="ja">日本 · 富士山</p>
+      <p class="recit">Le Japon, son coup de cœur&nbsp;: le Shinkansen à 300&nbsp;km/h, le Fuji derrière la vitre, un bento sur les genoux. La princesse de l'Orient est chez elle.</p>
+    </div>
+    <figure class="case photo s2 revele" style="margin:0">
+      <img src="{{IMG:shinkansen}}" alt="Lany dans le Shinkansen, baguettes à la main devant un bento, avec le mont Fuji par la fenêtre" loading="lazy">
+      <span class="cadre-or"></span>
+      <figcaption>Bento, baguettes et Fuji en vitrine&nbsp;: le luxe à 300&nbsp;km/h. 🍱</figcaption>
+    </figure>
+    <figure class="case photo s2 revele" style="margin:0">
+      <img src="{{IMG:fuji}}" alt="Lany en yukata bleu sur une terrasse, le mont Fuji enneigé derrière elle" loading="lazy">
+      <span class="cadre-or"></span>
+      <figcaption>En yukata face au Fuji&nbsp;: une vraie princesse japonaise. 🗻</figcaption>
+    </figure>
+    <figure class="case photo s2 revele" style="margin:0">
+      <img src="{{IMG:onsen}}" alt="Lany et Vattana en yukata rayés devant une cascade dans un jardin japonais" loading="lazy">
+      <span class="cadre-or"></span>
+      <figcaption>Onsen, cascade et yukata&nbsp;: la princesse et son Petit Renard en mode zen. ♨️</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CH 7 ============ -->
+<section class="chap" aria-labelledby="ch7">
+  <h2 id="ch7" class="ch-titre"><span class="ch-num">Chapitre 7</span>En famille, jusqu'aux sommets</h2>
+  <div class="planche">
+    <figure class="case photo s3 revele" style="margin:0">
+      <img src="{{IMG:montagne}}" alt="La famille réunie sur une terrasse au-dessus de la Mer de Glace, sous un grand soleil" loading="lazy">
+      <span class="cadre-or"></span>
+      <figcaption>La Mer de Glace, toute la famille réunie… et le soleil qui fait coucou. ☀️🏔️</figcaption>
+    </figure>
+    <figure class="case photo s3 revele" style="margin:0">
+      <img src="{{IMG:ski}}" alt="La famille fait des grimaces et des signes de victoire sur une piste enneigée au coucher du soleil" loading="lazy">
+      <span class="cadre-or"></span>
+      <figcaption>Ski, luge et fous rires&nbsp;: la princesse aussi sait faire des grimaces. ✌️</figcaption>
+    </figure>
+    <div class="case c-annecy s6 revele">
+      <svg viewBox="0 0 520 200" aria-label="Le lac d'Annecy, des montagnes et un petit bateau, avec une maison où Tonton Nieu attend">
+        <path d="M0 120 L80 40 L150 100 L230 30 L320 110 L400 50 L520 120Z" fill="#7a92b8" stroke="#16132b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M60 60 L80 40 L100 58Z M212 46 L230 30 L250 48Z M384 64 L400 50 L418 66Z" fill="#fff"/>
+        <rect y="120" width="520" height="80" fill="#4fb6d6"/>
+        <g class="bateau"><path d="M40 150 H120 L106 168 H54Z" fill="#fff" stroke="#16132b" stroke-width="3"/><path d="M80 150 V112 L110 146Z" fill="#e05a8a" stroke="#16132b" stroke-width="2"/></g>
+        <g stroke="#16132b" stroke-width="3"><rect x="400" y="96" width="70" height="44" fill="#fff6e3"/><path d="M394 98 L435 70 L476 98Z" fill="#c7283d"/><rect x="428" y="114" width="14" height="26" fill="#7a4b2a"/></g>
+        <text x="435" y="190" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#16132b">Chez Tonton Nieu</text>
+      </svg>
+      <p class="recit">Et parmi tous ses voyages, il y a une destination VIP&nbsp;: <b>Annecy, chez Tonton Nieu</b>&nbsp;! Le lac, les montagnes, la famille… et Tonton Nieu-L Chérie d'Amour qui l'attend toujours. 🥰</p>
+      <div class="bulle anim t2">Ma Lany&nbsp;! Ta chambre est prête, princesse. ❤️</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 8 ============ -->
+<section class="chap" aria-labelledby="ch8">
+  <h2 id="ch8" class="ch-titre"><span class="ch-num">Chapitre 8</span>Le château de Montévrain et les rêves fous</h2>
+  <div class="planche">
+    <div class="case c-maison s6 revele" id="maison">
+      <p class="recit haut">Aujourd'hui, la princesse vit dans une grande et belle maison à Montévrain, en Seine-et-Marne. Il ne manque que deux choses à son royaume&nbsp;: une <b>belle véranda</b>… et une <b>belle piscine</b>&nbsp;!</p>
+      <svg viewBox="0 0 700 270" aria-label="Une grande maison avec un jardin et un potager ; on peut y faire apparaître une véranda et une piscine">
+        <rect y="200" width="700" height="70" fill="#8fd17a"/>
+        <g stroke="#16132b" stroke-width="3">
+          <rect x="200" y="80" width="260" height="130" fill="#fff6e3"/><path d="M186 84 L330 20 L474 84Z" fill="#8a4b3a" stroke-linejoin="round"/>
+          <g fill="#bfe4ff"><rect x="222" y="104" width="40" height="34"/><rect x="398" y="104" width="40" height="34"/><rect x="222" y="156" width="40" height="34"/><rect x="398" y="156" width="40" height="34"/><rect x="310" y="104" width="40" height="34"/></g>
+          <rect x="312" y="150" width="36" height="60" fill="#2a2c72"/>
+        </g>
+        <text x="330" y="74" text-anchor="middle" font-family="Cinzel Decorative,serif" font-weight="900" font-size="14" fill="#f7e3a1">LANY</text>
+        <g class="reve"><g stroke="#16132b" stroke-width="3"><path d="M460 120 L560 140 V210 H460Z" fill="rgba(191,228,255,.75)"/>
+          <path d="M490 126 V210 M520 132 V210 M460 160 H560" stroke-width="2"/></g><text x="512" y="118" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#16132b">Véranda ✨</text></g>
+        <g class="reve"><rect x="470" y="222" width="200" height="36" rx="16" fill="#5fc6d9" stroke="#16132b" stroke-width="3"/>
+          <path class="eau-anim" d="M486 240 q12 -6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#fff" stroke-width="3" fill="none"/>
+          <text x="590" y="216" text-anchor="middle" font-size="20">🦩</text></g>
+        <g><rect x="30" y="214" width="140" height="44" fill="#7a4b2a" stroke="#16132b" stroke-width="3"/>
+          <text x="100" y="244" text-anchor="middle" font-size="20">🥬🥕🍅🥒🌶️</text>
+          <text x="100" y="208" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#16132b">Grand potager</text></g>
+        <g class="goutte g-potager" fill="#4fb6d6"><circle cx="70" cy="190" r="4"/><circle cx="100" cy="184" r="4"/><circle cx="130" cy="192" r="4"/></g>
+        <g class="goutte g-piscine" fill="#4fb6d6"><circle cx="540" cy="190" r="4"/><circle cx="580" cy="184" r="4"/><circle cx="620" cy="192" r="4"/></g>
+      </svg>
+      <div class="zone-btn">
+        <button class="btn petit" id="btn-reve" type="button">🪄 Exaucer le rêve</button>
+        <button class="btn petit rose" id="btn-potager" type="button">🥕 Arroser le potager</button>
+        <button class="btn petit" id="btn-piscine" type="button" style="background:linear-gradient(180deg,#d6f6ff,#5fc6d9)">🏊 Arroser la piscine</button>
+      </div>
+      <p class="msg" id="maison-msg" aria-live="polite"></p>
+    </div>
+    <div class="case c-shopping s3 revele">
+      <p class="recit haut">Lany adore le shopping. Vattana… un peu moins. 😅</p>
+      <div class="sacs" id="sacs" aria-hidden="true"></div>
+      <span class="mal-tete" id="vattana-tete" aria-hidden="true">🙂</span>
+      <div class="zone-btn"><button class="btn petit rose" id="btn-sac" type="button">🛍️ Encore un sac&nbsp;!</button></div>
+      <p class="msg" id="sac-msg" aria-live="polite">Vattana va très bien. Pour l'instant.</p>
+    </div>
+    <div class="case c-millions s3 revele">
+      <p class="recit haut">Le rêve de Lany&nbsp;: avoir <b>50 millions d'euros</b>, comme son Tonton Nieu&nbsp;!</p>
+      <p class="millions" id="millions">0 €</p>
+      <p class="lingots" aria-hidden="true">🪙💰💎</p>
+      <div class="zone-btn"><button class="btn petit" id="btn-millions" type="button">💶 Lancer le rêve</button></div>
+      <p class="msg" id="millions-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 9 ============ -->
+<section class="chap" aria-labelledby="ch9">
+  <h2 id="ch9" class="ch-titre"><span class="ch-num">Chapitre 9</span>La chance de la princesse</h2>
+  <div class="planche">
+    <div class="case c-chance s3 revele">
+      <p class="recit haut">Tonton Nieu lui souhaite de la chance à tous les jeux&nbsp;! Retourne les cartes&nbsp;: au Pok Deng, la BabyBoss tire toujours le 9&nbsp;!</p>
+      <div class="cartes-jeu" id="cartes">
+        <div class="carte-j dos" aria-hidden="true">?</div><div class="carte-j dos" aria-hidden="true">?</div>
+      </div>
+      <div class="zone-btn"><button class="btn petit" id="btn-cartes" type="button">🃏 Distribuer</button></div>
+      <p class="msg" id="cartes-msg" aria-live="polite"></p>
+      <div class="jeux"><span>♠️ Poker</span><span>🃏 Pok Deng</span><span>🎲 Banco</span><span>🎱 Loto</span><span>🎟️ Grattage</span></div>
+    </div>
+    <div class="case c-grattage s3 revele">
+      <p class="recit haut">Et voici un ticket à gratter, rien que pour elle. Gratte avec le doigt&nbsp;!</p>
+      <div class="ticket" id="ticket">
+        <div class="gain"><span>50&nbsp;000&nbsp;000&nbsp;€</span><small>+ une véranda + une piscine + un sac 👜</small></div>
+        <canvas id="grattage" aria-label="Zone à gratter"></canvas>
+      </div>
+      <p class="msg" id="grattage-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="chap" aria-labelledby="chF">
+  <h2 id="chF" class="ch-titre"><span class="ch-num">Épilogue</span>Les vœux de Tonton Nieu</h2>
+  <div class="planche">
+    <div class="case c-final s6 revele">
+      <p class="recit">Pour ses 37 ans, sept étoiles brillent au-dessus du château, une pour chaque vœu de Tonton Nieu. Touche-les toutes&nbsp;!</p>
+      <div class="ciel" id="ciel"></div>
+      <p class="consigne" id="consigne">Touche les 7 étoiles ⭐</p>
+      <div class="mot" id="mot">
+        <div class="lettre">
+          <h4>Ma Lany chérie,</h4>
+          <p>Joyeux anniversaire, ma BabyBoss&nbsp;!</p>
+          <p>Je me souviens encore de toi toute petite, dans mes bras, en train de pointer le monde du doigt. Tu savais déjà où tu voulais aller. Et regarde-toi aujourd'hui&nbsp;: de Juvisy à Nancy, de Grigny à Ris-Orangis, de Serris à Montévrain, du luxe jusqu'au royaume enchanté où tu es Manager, tu as fait de ta vie un vrai conte de fées. Intelligente, élégante, déterminée&nbsp;: une vraie princesse, et une vraie Boss en même temps.</p>
+          <p>Tu as trouvé ton Petit Renard, Vattana, ton guerrier qui se dépasse chaque jour. Avec lui, tu as parcouru le monde, du Japon à la Thaïlande, de la Grèce au Laos, du Vietnam à Madagascar… sans jamais oublier ton Tonton Nieu à Annecy.</p>
+          <p>Pour tes 37 ans, je te souhaite le meilleur&nbsp;: que tes rêves les plus fous se réalisent et se concrétisent.</p>
+          <div class="vœux">
+            <span>💖 Une très belle santé</span><span>💞 Beaucoup d'amour avec ton chéri</span><span>👨‍👩‍👧‍👦 Du bonheur en famille</span><span>👯 Tes amis, ta famille de cœur</span>
+            <span>🏆 Du succès au travail</span><span>🍀 De la chance aux jeux</span><span>🏊 La véranda et la piscine</span><span>✈️ Encore mille voyages</span>
+          </div>
+          <p>Et qui sait&nbsp;? Peut-être qu'un jour, on les aura tous les deux, nos 50 millions. 😉 En attendant, tu es déjà ma plus grande richesse.</p>
+          <p class="signe">Ton Tonton Nieu-L Chérie d'Amour ❤️</p>
+        </div>
+        <div class="multi-fin">
+          <span>Joyeux anniversaire&nbsp;!</span><span class="jp" lang="ja">お誕生日おめでとう 🌸</span><span class="lao" lang="lo">ສຸກສັນວັນເກີດ 🎂</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="fin">… et elle vécut heureuse, riche, et toujours en voyage. ✨</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function confettis(n){ if(window._conf) window._conf(n); }
+
+  // Apparition des cases
+  var els=document.querySelectorAll('.revele');
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } }); },{threshold:.15});
+    els.forEach(function(el){ io.observe(el); }); } else els.forEach(function(el){ el.classList.add('vu'); });
+  setTimeout(function(){ els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight) el.classList.add('vu'); }); },400);
+
+  // Musique : piano « L'air du vent » lu depuis YouTube par un lecteur caché ; secours : ballade originale au piano (MP3 intégré).
+  var VIDEO='u8VHc0xL_10', audio=document.getElementById('musique'), son=document.getElementById('son');
+  var yt=null, ytPret=false, ytOk=true, veut=false, joue=false;
+  function maj(){ son.textContent=joue?'🔊':'🔇'; son.classList.toggle('joue',joue); son.setAttribute('aria-label',joue?'Couper la musique':'Lancer la musique'); }
+  function jouer(){ veut=true;
+    if(ytOk){ if(ytPret){ try{ yt.unMute(); yt.setVolume(75); yt.playVideo(); }catch(e){} } }
+    else { audio.volume=.8; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } }
+  function couper(){ veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } audio.pause(); joue=false; maj(); }
+  window.jouerMusique=jouer;
+  son.addEventListener('click',function(){ if(joue) couper(); else jouer(); });
+  audio.addEventListener('play',function(){ joue=true; maj(); }); audio.addEventListener('pause',function(){ if(!ytOk){ joue=false; maj(); } });
+  function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) jouer(); }
+  window.onYouTubeIframeAPIReady=function(){
+    yt=new YT.Player('yt-bd',{width:1,height:1,videoId:VIDEO,playerVars:{autoplay:0,controls:0,loop:1,playlist:VIDEO,playsinline:1,rel:0},
+      events:{onReady:function(){ ytPret=true; if(veut) jouer(); },
+        onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; maj(); } else if(e.data===2){ joue=false; maj(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
+        onError:secours}}); };
+  (function(){ var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
+  setTimeout(function(){ if(!ytPret) secours(); },9000);
+  var deja=false; function premier(e){ if(deja||e.target===son) return; deja=true; if(!joue) jouer(); }
+  document.addEventListener('pointerdown',premier,true);
+  document.getElementById('go').addEventListener('click',function(){ jouer(); document.getElementById('ch1').scrollIntoView({behavior:reduit?'auto':'smooth'}); });
+
+  // Chemin
+  var cm=document.getElementById('chemin-msg');
+  document.querySelectorAll('#chemin li').forEach(function(li){ li.tabIndex=0; li.setAttribute('role','button');
+    function go(){ document.querySelectorAll('#chemin li').forEach(function(x){ x.classList.remove('actif'); }); li.classList.add('actif'); cm.textContent=li.dataset.m; cm.classList.remove('hop'); void cm.offsetWidth; cm.classList.add('hop'); }
+    li.addEventListener('click',go); li.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
+
+  // Guerrier
+  var pct=0, jg=document.getElementById('jauge'), jt=document.getElementById('jauge-t'), hal=document.getElementById('halteres'), gm=document.getElementById('guerrier-msg');
+  var GM=['Échauffement… facile.','Il ne transpire même pas.','100 % atteint ! Et il continue…','Il se dépasse !','Il se SURPASSE ! 🔥','Mode guerrier activé ⚔️','Record du monde du BResponsable ! 🏆'];
+  document.getElementById('btn-guerrier').addEventListener('click',function(){ pct+=25; var k=Math.min(GM.length-1,Math.floor(pct/50));
+    jg.style.width=Math.min(100,pct)+'%'; jt.textContent=pct+' %'; gm.textContent=GM[k];
+    hal.classList.remove('go'); void hal.offsetWidth; hal.classList.add('go'); if(pct===300) confettis(120); });
+
+  // Mariage
+  var mairie=document.getElementById('mairie'), oui=document.getElementById('oui');
+  document.getElementById('btn-oui').addEventListener('click',function(){ mairie.classList.remove('dit-oui'); void mairie.offsetWidth; mairie.classList.add('dit-oui');
+    oui.textContent='Oui !'; setTimeout(function(){ oui.textContent='Oui, pour la vie ! 💕'; },900); confettis(150); });
+
+  // Ordres de la BabyBoss
+  var ORD=['Tout le monde sourit, c\'est la parade dans 5 minutes ! 🎉','Vattana, porte mes sacs. Merci mon Petit Renard. 🦊🛍️','Réunion à 9 h. Paillettes obligatoires. ✨','Le château doit briller. Même les tours. Surtout les tours. 🏰','Tonton Nieu, prépare le lac d\'Annecy, j\'arrive ! 🚤','Plan d\'action : 1) voyager, 2) shopping, 3) recommencer. ✈️','On ne dit pas « impossible » ici. On dit « magique ». 🪄','Prochaine réunion : au Japon. Je ne discute pas. 🗻'], ordre=document.getElementById('ordre'), no=0;
+  document.getElementById('btn-ordre').addEventListener('click',function(){ ordre.textContent='👑 '+ORD[no%ORD.length]; no++; ordre.classList.remove('hop'); void ordre.offsetWidth; ordre.classList.add('hop'); if(no===ORD.length) confettis(80); });
+
+  // Contes
+  document.querySelectorAll('.conte').forEach(function(c){ c.addEventListener('click',function(){ c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'); }); });
+
+  // Passeport
+  var PAYS=[['🇯🇵','Japon','#c7283d'],['🇹🇭','Thaïlande','#2a4bb0'],['🇬🇷','Grèce','#1e6fd9'],['🇱🇦','Laos','#c7283d'],['🇻🇳','Vietnam','#c7283d'],['🇲🇾','Malaisie','#2a4bb0'],['🇸🇬','Singapour','#c7283d'],['🇰🇷','Corée du Sud','#2a4bb0'],
+            ['🇪🇸','Espagne','#c7283d'],['🏝️','Baléares','#1a9aa0'],['💃','Andalousie','#e05a8a'],['🇲🇬','Madagascar','#2f8a3a'],['🇲🇦','Marrakech','#b5402a'],['🇨🇿','Tchéquie','#2a4bb0'],['🏔️','Annecy (Tonton Nieu)','#a8325e'],['🌍','Et tant d\'autres…','#b48a2c']];
+  var tp=document.getElementById('tampons'), cpt=document.getElementById('compteur'), nt=0;
+  PAYS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='tampon'; b.style.setProperty('--c',p[2]);
+    b.innerHTML='<span class="f">'+p[0]+'</span>'+p[1]+'<span class="encre">Lany<br>✓ '+p[1]+'</span>'; b.setAttribute('aria-label','Tamponner : '+p[1]);
+    b.addEventListener('click',function(){ if(b.classList.contains('fait')) return; b.classList.add('fait'); nt++;
+      cpt.textContent=nt===PAYS.length?'🌏 16 sur 16 : Lany, globe-trotteuse VIP ! Prochaine destination ?':nt+' tampon'+(nt>1?'s':'')+' sur '+PAYS.length;
+      if(nt===PAYS.length) confettis(200); });
+    tp.appendChild(b); });
+
+  // Maison de rêve
+  var maison=document.getElementById('maison'), mm=document.getElementById('maison-msg'), br=document.getElementById('btn-reve');
+  br.addEventListener('click',function(){ var on=maison.classList.toggle('exauce');
+    mm.textContent=on?'✨ Abracadabra, signé Tonton Nieu ! Voilà la véranda et la piscine. Le flamant rose est offert. 🦩':'Le rêve se repose… pour mieux revenir.';
+    br.textContent=on?'↩️ Retour à la réalité':'🪄 Exaucer le rêve'; if(on) confettis(120); });
+  function arrose(cl,txt){ maison.classList.remove('arrose-piscine','arrose-potager'); void maison.offsetWidth; maison.classList.add(cl); mm.textContent=txt;
+    clearTimeout(maison._t); maison._t=setTimeout(function(){ maison.classList.remove(cl); },3000); }
+  document.getElementById('btn-potager').addEventListener('click',function(){ arrose('arrose-potager','Arroser le potager ? Bof… les tomates peuvent attendre, non ? 🍅😴'); });
+  document.getElementById('btn-piscine').addEventListener('click',function(){ if(!maison.classList.contains('exauce')){ br.click(); }
+    arrose('arrose-piscine','Arroser la piscine ? Avec plaisir ! Elle préfère mille fois ça, lol. 💦😎'); });
+
+  // Shopping
+  var ns=0, sacs=document.getElementById('sacs'), vt=document.getElementById('vattana-tete'), sm=document.getElementById('sac-msg');
+  var SAC=['👜','🛍️','👠','💄','👗','🕶️','💍','👛','🧴','🎀'];
+  var TETES=[['🙂','Vattana va très bien. Pour l\'instant.'],['😊','« Il est joli, chérie. »'],['😅','« Encore un ? D\'accord… »'],['😬','« Tu es sûre qu\'on a la place dans le coffre ? »'],['🤕','Vattana a mal à la tête. 💫'],['😵‍💫','Vattana cherche un Doliprane… Lany cherche les soldes !'],['🏳️','Vattana capitule. La BabyBoss a gagné. 👑']];
+  document.getElementById('btn-sac').addEventListener('click',function(){ ns++; var s=document.createElement('span'); s.textContent=SAC[(ns-1)%SAC.length]; sacs.appendChild(s);
+    if(sacs.children.length>14) sacs.removeChild(sacs.firstChild);
+    var k=Math.min(TETES.length-1,Math.floor(ns/2)); vt.textContent=TETES[k][0]; sm.textContent=TETES[k][1]; vt.style.transform='rotate('+(ns%2?-8:8)+'deg)'; if(ns===12) confettis(90); });
+
+  // 50 millions
+  var mil=document.getElementById('millions'), mmsg=document.getElementById('millions-msg'), enCours=false;
+  function fmt(v){ return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'; }
+  document.getElementById('btn-millions').addEventListener('click',function(){ if(enCours) return; enCours=true; mmsg.textContent='';
+    var fin=50000000, t0=performance.now(), dur=reduit?0:2800;
+    (function f(t){ var k=dur?Math.min(1,(t-t0)/dur):1; mil.textContent=fmt(Math.round(fin*(1-Math.pow(1-k,3))));
+      if(k<1) requestAnimationFrame(f); else { enCours=false; confettis(200);
+        mmsg.textContent='Tonton Nieu a 50 millions d\'euros ? Non… c\'est son rêve aussi, mdr ! 😂 On rêvera ensemble.'; } })(t0); });
+
+  // Pok Deng : toujours un 9
+  var MAINS=[[['4','♥',1],['5','♠',0]],[['K','♦',1],['9','♣',0]],[['7','♥',1],['2','♥',1]],[['6','♠',0],['3','♠',0]],[['8','♦',1],['A','♣',0]]], nm=0, cartes=document.getElementById('cartes'), cmsg=document.getElementById('cartes-msg');
+  document.getElementById('btn-cartes').addEventListener('click',function(){ var m=MAINS[nm%MAINS.length]; nm++;
+    cartes.innerHTML=''; m.forEach(function(c,i){ var d=document.createElement('div'); d.className='carte-j'+(c[2]?' r':''); d.textContent=c[0]+c[1]; d.style.transform='rotateY(90deg)'; cartes.appendChild(d);
+      setTimeout(function(){ d.style.transform='rotate('+(i?6:-6)+'deg)'; },60+i*250); });
+    var deux=m[0][1]===m[1][1];
+    setTimeout(function(){ cmsg.textContent='Pok 9 ! '+(deux?'Et en Deng (même couleur) : gain doublé ! 💰💰':'La BabyBoss gagne encore ! 💰'); confettis(70); },700); });
+
+  // Ticket à gratter
+  var tk=document.getElementById('ticket'), gc=document.getElementById('grattage'), gx=gc.getContext('2d'), gm2=document.getElementById('grattage-msg'), gratte=false, fini=false, nc=0;
+  function prepare(){ var r=tk.getBoundingClientRect(); gc.width=r.width; gc.height=r.height;
+    var g=gx.createLinearGradient(0,0,gc.width,gc.height); g.addColorStop(0,'#c9c9d6'); g.addColorStop(.5,'#f2f2f8'); g.addColorStop(1,'#a8a8b8');
+    gx.globalCompositeOperation='source-over'; gx.fillStyle=g; gx.fillRect(0,0,gc.width,gc.height);
+    gx.fillStyle='#6a6a80'; gx.font='900 20px Nunito, sans-serif'; gx.textAlign='center'; gx.fillText('✨ GRATTE ICI ✨',gc.width/2,gc.height/2-6); gx.font='700 14px Nunito, sans-serif'; gx.fillText('Ticket de la BabyBoss',gc.width/2,gc.height/2+18); }
+  prepare(); addEventListener('resize',function(){ if(!fini) prepare(); });
+  function pos(e){ var r=gc.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+  function racle(e){ if(!gratte||fini) return; var p=pos(e); gx.globalCompositeOperation='destination-out'; gx.beginPath(); gx.arc(p[0],p[1],22,0,6.3); gx.fill();
+    if(++nc%8===0) verifie(); }
+  function verifie(){ var d=gx.getImageData(0,0,gc.width,gc.height).data, v=0, tot=0; for(var i=3;i<d.length;i+=64){ tot++; if(d[i]===0) v++; }
+    if(v/tot>.5){ fini=true; gc.style.transition='opacity .6s'; gc.style.opacity=0; gm2.textContent='JACKPOT ! 🎰 Lany, la chance est avec toi, aujourd\'hui et toute l\'année !'; confettis(260); } }
+  gc.addEventListener('pointerdown',function(e){ gratte=true; try{ gc.setPointerCapture(e.pointerId); }catch(_){} racle(e); });
+  gc.addEventListener('pointermove',racle); addEventListener('pointerup',function(){ gratte=false; });
+  gc.addEventListener('keydown',function(e){ if(e.key==='Enter'){ fini=true; gc.style.opacity=0; gm2.textContent='JACKPOT ! 🎰'; confettis(200); } }); gc.tabIndex=0;
+
+  // Étoiles finales
+  var ciel=document.getElementById('ciel'), POS=[[6,50],[20,15],[34,58],[48,10],[62,55],[76,18],[88,52]], rest=POS.length;
+  POS.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.className='etoile-v'; b.textContent='⭐'; b.style.setProperty('--x',p[0]+'%'); b.style.setProperty('--y',p[1]+'%'); b.style.setProperty('--d',(-i*.3)+'s');
+    b.setAttribute('aria-label','Toucher l\'étoile '+(i+1));
+    b.addEventListener('click',function(){ if(b.classList.contains('allume')) return; b.classList.add('allume'); rest--; confettis(25);
+      document.getElementById('consigne').textContent=rest?'Encore '+rest+' étoile'+(rest>1?'s':'')+' ✨':'Les sept vœux s\'envolent vers Lany ✨';
+      if(!rest){ var mot=document.getElementById('mot'); mot.classList.add('visible'); confettis(300); jouer(); setTimeout(function(){ mot.scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'}); },500); } });
+    ciel.appendChild(b); });
+
+  // Confettis or, rose et nacre
+  var cv=document.getElementById('confettis'), cx=cv.getContext('2d'), parts=[], anim=false;
+  function taille(){ cv.width=innerWidth; cv.height=innerHeight; } taille(); addEventListener('resize',taille);
+  window._conf=function(n){ if(reduit) return;
+    var cols=['#e8c26b','#f7e3a1','#f6b8cf','#e05a8a','#ffffff','#5fc6d9','#b9a6f0'];
+    for(var i=0;i<n;i++) parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[i%cols.length],e:Math.random()<.3});
+    if(!anim){ anim=true; requestAnimationFrame(boucle); } };
+  function boucle(){ cx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c;
+      if(p.e){ cx.beginPath(); for(var k=0;k<5;k++){ var a=k*1.2566-1.5708; cx.lineTo(Math.cos(a)*p.w*.8,Math.sin(a)*p.w*.8); a+=.6283; cx.lineTo(Math.cos(a)*p.w*.35,Math.sin(a)*p.w*.35); } cx.closePath(); cx.fill(); }
+      else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); return p.y<cv.height+30; });
+    if(parts.length) requestAnimationFrame(boucle); else { anim=false; cx.clearRect(0,0,cv.width,cv.height); } }
+})();
+</script>
