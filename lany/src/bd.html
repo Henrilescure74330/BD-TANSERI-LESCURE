@@ -422,10 +422,10 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s3 revele" style="margin:0">
       <img src="{{IMG:vattana}}" alt="Portrait illustré de Vattana, la main sous le menton, devant une plaque « Responsable » Fitness Park">
       <span class="cadre-or"></span>
-      <figcaption>Vattana, le <b>BResponsable</b>&nbsp;: manager chez Fitness Park. 😏</figcaption>
+      <figcaption>Vattana, <b>Responsable Fitness Park</b>. 😏</figcaption>
     </figure>
     <div class="case c-guerrier s6 revele">
-      <p style="text-align:center;margin:0"><span class="badge-resp">BRESPONSABLE · MANAGER</span></p>
+      <p style="text-align:center;margin:0"><span class="badge-resp">RESPONSABLE FITNESS PARK</span></p>
       <p class="recit">Vattana se dépasse et se surpasse tous les jours&nbsp;: un vrai guerrier. Aide-le à battre son record&nbsp;!</p>
       <span class="halteres" id="halteres" aria-hidden="true">🏋️</span>
       <div class="jauge" aria-hidden="true"><i id="jauge"></i><span id="jauge-t">0 %</span></div>
@@ -753,7 +753,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
   // Guerrier
   var pct=0, jg=document.getElementById('jauge'), jt=document.getElementById('jauge-t'), hal=document.getElementById('halteres'), gm=document.getElementById('guerrier-msg');
-  var GM=['Échauffement… facile.','Il ne transpire même pas.','100 % atteint ! Et il continue…','Il se dépasse !','Il se SURPASSE ! 🔥','Mode guerrier activé ⚔️','Record du monde du BResponsable ! 🏆'];
+  var GM=['Échauffement… facile.','Il ne transpire même pas.','100 % atteint ! Et il continue…','Il se dépasse !','Il se SURPASSE ! 🔥','Mode guerrier activé ⚔️','Record du monde du Responsable Fitness Park ! 🏆'];
   document.getElementById('btn-guerrier').addEventListener('click',function(){ pct+=25; var k=Math.min(GM.length-1,Math.floor(pct/50));
     jg.style.width=Math.min(100,pct)+'%'; jt.textContent=pct+' %'; gm.textContent=GM[k];
     hal.classList.remove('go'); void hal.offsetWidth; hal.classList.add('go'); if(pct===300) confettis(120); });
